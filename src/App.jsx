@@ -92,7 +92,7 @@ function CoinSprite({ coin, traySize }) {
   const elevationScale = 1 + coin.z * 0.055;
   const left = traySize / 2 + coin.x * (innerDiameter / 2) - size / 2;
   const top = traySize / 2 + coin.y * (innerDiameter / 2) - size / 2 - coin.z * 17;
-  const faceSource = face === 'front' ? '/assets/coin-front.png' : '/assets/coin-back.png';
+  const faceSource = face === 'front' ? `${import.meta.env.BASE_URL}assets/coin-front.png` : `${import.meta.env.BASE_URL}assets/coin-back.png`;
 
   return (
     <>
@@ -125,7 +125,7 @@ function CoinSprite({ coin, traySize }) {
             key={layer.offset}
             aria-hidden="true"
             className="coin-layer coin-edge"
-            src="/assets/coin-front.png"
+            src={`${import.meta.env.BASE_URL}assets/coin-front.png`}
             alt=""
             style={{
               top: edgeDirection * edgeDepth * layer.offset,
@@ -712,7 +712,7 @@ export function App() {
         onPointerUp={releaseCoins}
         onPointerCancel={releaseCoins}
       >
-        <img className="tray-image" src="/assets/casting-tray.png" alt="深色木质铜钱圆盘" />
+        <img className="tray-image" src={`${import.meta.env.BASE_URL}assets/casting-tray.png`} alt="深色木质铜钱圆盘" />
         <span
           aria-hidden="true"
           className="motion-arc"
